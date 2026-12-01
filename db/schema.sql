@@ -3,11 +3,21 @@ CREATE TABLE users(
   id SERIAL PRIMARY KEY,
   name VARCHAR(255) NOT NULL,
   email VARCHAR(255) NOT NULL UNIQUE,
-  password_hash VARCHAR(255) NOT NULL,
-  birth_date DATE NOT NULL,
+  password_hash VARCHAR(255),
+  birth_date DATE,
   avatar_url TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+DROP TABLE IF EXISTS oauth_accounts CASCADE;
+CREATE TABLE oauth_accounts (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  provider VARCHAR(20) NOT NULL,
+  provider_user_id VARCHAR(100) NOT NULL,
+  UNIQUE (provider, provider_user_id)
+);
+
 
 DROP TABLE IF EXISTS categories CASCADE;
 CREATE TABLE categories(

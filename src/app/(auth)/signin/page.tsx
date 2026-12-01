@@ -1,6 +1,7 @@
 'use client';
 
 import FormField from '@/components/FormField/FormField';
+import OAuthButtons from '@/components/OAuthButtons/OAuthButtons';
 import { validateEmail, validatePassword } from '@/lib/validation';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -95,6 +96,7 @@ function SigninPage() {
       <Link href='/signup' className='auth-form__link'>
         Sign Up
       </Link>
+      <OAuthButtons />
     </div>
   );
 }

@@ -1,0 +1,6 @@
+import { NextResponse } from 'next/server';
+
+export const GET = () => {
+  const url = `https://github.com/login/oauth/authorize?client_id=${process.env.GITHUB_CLIENT_ID}&scope=user:email`;
+  return NextResponse.redirect(url);
+};
