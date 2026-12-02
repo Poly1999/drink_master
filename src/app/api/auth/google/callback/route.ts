@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { pool } from '@/lib/db';
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 
 export const GET = async (request: Request) => {
   const searchParams = new URL(request.url).searchParams;
@@ -8,6 +9,14 @@ export const GET = async (request: Request) => {
   const code = searchParams.get('code');
 
   if (!code) {
+    return NextResponse.redirect(new URL('/signin', request.url));
+  }
+
+  const state = searchParams.get('state');
+  const cookieStore = await cookies();
+  const savedState = cookieStore.get('oauth_state')?.value;
+
+  if (!state || state !== savedState) {
     return NextResponse.redirect(new URL('/signin', request.url));
   }
 
