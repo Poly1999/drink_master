@@ -2,6 +2,7 @@
 
 import BirthDateField from '@/components/BirthDateField/BirthDateField';
 import FormField from '@/components/FormField/FormField';
+import OAuthButtons from '@/components/OAuthButtons/OAuthButtons';
 import {
   validateBirthDate,
   validateEmail,
@@ -150,6 +151,7 @@ function SignupPage() {
       <Link href='/signin' className='auth-form__link'>
         Sign In
       </Link>
+      <OAuthButtons />
     </div>
   );
 }

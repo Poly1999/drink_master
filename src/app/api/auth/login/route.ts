@@ -32,6 +32,13 @@ export const POST = async (request: Request) => {
 
     const user = rows[0];
 
+    if (!user.password_hash) {
+      return NextResponse.json(
+        { message: 'Invalid credentials.' },
+        { status: 401 },
+      );
+    }
+
     const isMatch = await bcrypt.compare(password, user.password_hash);
 
     if (!isMatch) {
