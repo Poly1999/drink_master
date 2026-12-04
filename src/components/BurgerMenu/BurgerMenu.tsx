@@ -7,9 +7,12 @@ import Logo from '@/components/Logo/Logo';
 import ThemeToggler from '@/components/ThemeToggler/ThemeToggler';
 import Navigation from '@/components/Navigation/Navigation';
 import Link from 'next/link';
+import { useUser } from '@/components/UserProvider/UserProvider';
 
 function BurgerMenu() {
   const [isOpen, setIsOpen] = useState(false);
+
+  const { user } = useUser();
 
   const openMenu = () => setIsOpen(true);
   const closeMenu = () => setIsOpen(false);
@@ -59,14 +62,17 @@ function BurgerMenu() {
           </div>
           <div className='burger-menu__body' onClick={closeMenu}>
             <Navigation />
-            <div className='burger-menu__guest'>
-              <p className='burger-menu__text'>
-                Sign in to save favorites and add your own drinks.
-              </p>
-              <Link href='/welcome' className='burger-menu__btn'>
-                Sign in
-              </Link>
-            </div>
+
+            {!user && (
+              <div className='burger-menu__guest'>
+                <p className='burger-menu__text'>
+                  Sign in to save favorites and add your own drinks.
+                </p>
+                <Link href='/welcome' className='burger-menu__btn'>
+                  Sign in
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
