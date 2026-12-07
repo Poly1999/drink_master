@@ -4,20 +4,41 @@ import { useUser } from '@/components/UserProvider/UserProvider';
 import './ProfileModal.css';
 import { useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 interface ProfileModalProps {
   onClose: () => void;
 }
 
 function ProfileModal({ onClose }: ProfileModalProps) {
-  const { user } = useUser();
+  const { user, setUser } = useUser();
 
   const [view, setView] = useState<'profile' | 'logout'>('profile');
   const [name, setName] = useState(user ? user.name : '');
 
+  const router = useRouter();
+
   if (!user) {
     return null;
   }
+
+  const handleLogout = async () => {
+    try {
+      const response = await fetch('/api/auth/logout', {
+        method: 'POST',
+      });
+
+      if (response.ok === false) {
+        return;
+      }
+
+      setUser(null);
+      onClose();
+      router.push('/');
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <div className='profile-modal__overlay' onClick={onClose}>
@@ -90,6 +111,7 @@ function ProfileModal({ onClose }: ProfileModalProps) {
               <button
                 type='button'
                 className='profile-modal__btn profile-modal__btn--light'
+                onClick={handleLogout}
               >
                 Log out
               </button>
