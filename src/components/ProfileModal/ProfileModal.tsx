@@ -60,7 +60,7 @@ function ProfileModal({ onClose }: ProfileModalProps) {
                 onChange={e => setName(e.target.value)}
               />
               <Image
-                src='/icons/pensil.svg'
+                src='/icons/pencil.svg'
                 alt=''
                 className='profile-modal__pencil'
                 width={20}

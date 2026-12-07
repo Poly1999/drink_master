@@ -1,5 +1,6 @@
 'use client';
 
+import ProfileModal from '@/components/ProfileModal/ProfileModal';
 import UserButton from '@/components/UserButton/UserButton';
 import { useUser } from '@/components/UserProvider/UserProvider';
 import Link from 'next/link';
@@ -14,7 +15,12 @@ function HeaderAuth() {
   }
 
   return user ? (
-    <UserButton user={user} onClick={() => setIsProfileOpen(true)} />
+    <>
+      <UserButton user={user} onClick={() => setIsProfileOpen(true)} />
+      {isProfileOpen && (
+        <ProfileModal onClose={() => setIsProfileOpen(false)} />
+      )}
+    </>
   ) : (
     <Link href='/welcome' className='header__btn'>
       Sign in
