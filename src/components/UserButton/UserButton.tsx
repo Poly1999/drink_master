@@ -20,7 +20,9 @@ function UserButton({ user, onClick }: UserButtonProps) {
     >
       <div className='user-button__avatar'>
         <Image
-          src={user.avatar_url ? user.avatar_url : '/avatar-placeholder.svg'}
+          src={
+            user.avatar_url ? user.avatar_url : '/icons/avatar-placeholder.svg'
+          }
           className='user-button__img'
           width={40}
           height={40}

@@ -27,7 +27,7 @@ function BurgerMenu() {
         className='burger-menu__open'
       >
         <Image
-          src='/burger.svg'
+          src='/icons/burger.svg'
           alt=''
           width={32}
           height={32}
@@ -51,7 +51,7 @@ function BurgerMenu() {
                 className='burger-menu__close'
               >
                 <Image
-                  src='/close.svg'
+                  src='/icons/close.svg'
                   alt=''
                   width={32}
                   height={32}
