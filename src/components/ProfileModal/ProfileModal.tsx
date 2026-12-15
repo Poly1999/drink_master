@@ -2,7 +2,7 @@
 
 import { useUser } from '@/components/UserProvider/UserProvider';
 import './ProfileModal.css';
-import { useState } from 'react';
+import { ChangeEvent, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
@@ -15,12 +15,53 @@ function ProfileModal({ onClose }: ProfileModalProps) {
 
   const [view, setView] = useState<'profile' | 'logout'>('profile');
   const [name, setName] = useState(user ? user.name : '');
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
 
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   if (!user) {
     return null;
   }
+
+  const handleAvatarChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    setAvatarFile(file);
+    setAvatarPreview(URL.createObjectURL(file));
+  };
+
+  const handleSave = async () => {
+    try {
+      const formData = new FormData();
+      formData.append('name', name);
+
+      if (avatarFile) {
+        formData.append('avatar', avatarFile);
+      }
+
+      const response = await fetch('/api/profile', {
+        method: 'PATCH',
+        body: formData,
+      });
+
+      if (response.ok === false) {
+        return;
+      }
+
+      const updatedUser = await response.json();
+
+      setUser(updatedUser);
+      onClose();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const handleLogout = async () => {
     try {
@@ -56,9 +97,11 @@ function ProfileModal({ onClose }: ProfileModalProps) {
             <div className='profile-modal__avatar'>
               <Image
                 src={
-                  user.avatar_url
-                    ? user.avatar_url
-                    : '/icons/avatar-placeholder.svg'
+                  avatarPreview
+                    ? avatarPreview
+                    : user.avatar_url
+                      ? user.avatar_url
+                      : '/icons/avatar-placeholder.svg'
                 }
                 alt=''
                 className='profile-modal__img'
@@ -69,10 +112,20 @@ function ProfileModal({ onClose }: ProfileModalProps) {
                 type='button'
                 className='profile-modal__avatar-btn'
                 aria-label='Change avatar'
+                onClick={() => fileInputRef.current?.click()}
               >
                 <Image src='/icons/plus.svg' alt='' width={16} height={16} />
               </button>
+              <input
+                type='file'
+                className='profile-modal__file'
+                accept='image/*'
+                hidden
+                ref={fileInputRef}
+                onChange={handleAvatarChange}
+              />
             </div>
+
             <div className='profile-modal__field'>
               <input
                 type='text'
@@ -88,9 +141,11 @@ function ProfileModal({ onClose }: ProfileModalProps) {
                 height={20}
               />
             </div>
+
             <button
               type='button'
               className='profile-modal__btn profile-modal__btn--light'
+              onClick={handleSave}
             >
               Save changes
             </button>
