@@ -6,7 +6,7 @@ function Logo() {
   return (
     <Link href='/' className='logo'>
       <Image
-        src='/logo.svg'
+        src='/icons/logo.svg'
         alt='Drink Master Logo'
         className='logo__icon'
         width={28}
