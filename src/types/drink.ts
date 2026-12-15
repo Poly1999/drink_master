@@ -26,3 +26,8 @@ export interface Cocktails {
   glass: string;
   ingredients: CocktailsIngredients[];
 }
+
+export interface DrinksResponse {
+  drinks: Drink[];
+  total: number;
+}

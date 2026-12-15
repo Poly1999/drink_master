@@ -1,0 +1,33 @@
+.drinks {
+  padding: 60px max(var(--container-padding), calc((100% - 1240px) / 2)) 80px;
+}
+
+.drinks__title {
+  margin-bottom: 32px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+@media (min-width: 768px) {
+  .drinks {
+    padding-top: 80px;
+    padding-bottom: 120px;
+  }
+
+  .drinks__title {
+    margin-bottom: 48px;
+    font-size: 56px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .drinks {
+    padding-top: 120px;
+  }
+
+  .drinks__title {
+    margin-bottom: 60px;
+    font-size: 72px;
+  }
+}
