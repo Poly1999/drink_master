@@ -4,6 +4,37 @@
   gap: 24px;
 }
 
+.drinks-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.drinks-filters .search-input {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .drinks-filters {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .drinks-filters .search-input {
+    width: 340px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .drinks-filters {
+    margin-bottom: 60px;
+  }
+}
+
 @media (min-width: 768px) {
   .drinks-list {
     grid-template-columns: repeat(2, 1fr);
