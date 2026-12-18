@@ -14,30 +14,31 @@ function DrinksList() {
   const [drinks, setDrinks] = useState<Drink[]>([]);
   const [total, setTotal] = useState(0);
   const [categories, setCategories] = useState<string[]>([]);
+  const [ingredients, setIngredients] = useState<string[]>([]);
 
   const searchParams = useSearchParams();
 
   const page = Number(searchParams.get('page')) || 1;
 
   const search = searchParams.get('search') || '';
+  const category = searchParams.get('category') || '';
+  const ingredient = searchParams.get('ingredient') || '';
 
   const totalPages = Math.ceil(total / 9);
 
   const router = useRouter();
 
-  const category = searchParams.get('category') || '';
-
   useEffect(() => {
     const getDrinks = async () => {
       const response = await fetch(
-        `/api/drinks?page=${page}&search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}`,
+        `/api/drinks?page=${page}&search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}&ingredient=${encodeURIComponent(ingredient)}`,
       );
       const data: DrinksResponse = await response.json();
       setDrinks(data.drinks);
       setTotal(data.total);
     };
     getDrinks();
-  }, [page, search, category]);
+  }, [page, search, category, ingredient]);
 
   useEffect(() => {
     const getCategories = async () => {
@@ -48,21 +49,36 @@ function DrinksList() {
     getCategories();
   }, []);
 
+  useEffect(() => {
+    const getIngredients = async () => {
+      const response = await fetch('/api/ingredients');
+      const data: string[] = await response.json();
+      setIngredients(data);
+    };
+    getIngredients();
+  }, []);
+
   const handlePageChange = (newPage: number) => {
     router.push(
-      `/drinks?page=${newPage}&search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}`,
+      `/drinks?page=${newPage}&search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}&ingredient=${encodeURIComponent(ingredient)}`,
     );
   };
 
   const handleSearch = (value: string) => {
     router.push(
-      `/drinks?search=${encodeURIComponent(value)}&category=${encodeURIComponent(category)}`,
+      `/drinks?search=${encodeURIComponent(value)}&category=${encodeURIComponent(category)}&ingredient=${encodeURIComponent(ingredient)}`,
     );
   };
 
   const handleCategory = (value: string) => {
     router.push(
-      `/drinks?category=${encodeURIComponent(value)}&search=${encodeURIComponent(search)}`,
+      `/drinks?category=${encodeURIComponent(value)}&search=${encodeURIComponent(search)}&ingredient=${encodeURIComponent(ingredient)}`,
+    );
+  };
+
+  const handleIngredient = (value: string) => {
+    router.push(
+      `/drinks?ingredient=${encodeURIComponent(value)}&search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}`,
     );
   };
 
@@ -74,6 +90,13 @@ function DrinksList() {
           options={categories}
           onChange={handleCategory}
           label='All categories'
+          selected={category}
+        />
+        <Dropdown
+          options={ingredients}
+          onChange={handleIngredient}
+          label='Ingredients'
+          selected={ingredient}
         />
       </div>
       <ul className='drinks-list'>

@@ -8,21 +8,19 @@ interface DropdownProps {
   options: string[];
   onChange: (value: string) => void;
   label: string;
+  selected: string;
 }
 
-function Dropdown({ options, onChange, label }: DropdownProps) {
+function Dropdown({ options, onChange, label, selected }: DropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
 
   const handleCloseAndSave = (value: string) => {
-    setSelected(value);
     setIsOpen(false);
     onChange(value);
   };
 
   const handleClear = () => {
     setIsOpen(false);
-    setSelected(null);
     onChange('');
   };
 
