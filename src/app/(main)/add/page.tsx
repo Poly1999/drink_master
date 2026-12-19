@@ -3,6 +3,7 @@
 import GuestMessage from '@/components/GuestMessage/GuestMessage';
 import './page.css';
 import { useUser } from '@/components/UserProvider/UserProvider';
+import AddDrinkForm from '@/components/AddDrinkForm/AddDrinkForm';
 
 function AddDrink() {
   const { user, isLoading } = useUser();
@@ -16,11 +17,7 @@ function AddDrink() {
 
   return (
     <main className='add'>
-      {user ? (
-        <h1 className='add__title'>Add drink</h1>
-      ) : (
-        <GuestMessage text={text} />
-      )}
+      {user ? <AddDrinkForm /> : <GuestMessage text={text} />}
     </main>
   );
 }

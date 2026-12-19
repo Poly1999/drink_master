@@ -7,7 +7,7 @@ import Image from 'next/image';
 interface DropdownProps {
   options: string[];
   onChange: (value: string) => void;
-  label: string;
+  label?: string;
   selected: string;
 }
 
