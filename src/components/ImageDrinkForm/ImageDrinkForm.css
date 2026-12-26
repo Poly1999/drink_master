@@ -3,7 +3,6 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 300px;
   aspect-ratio: 1;
   border: 1px dashed var(--color-border);
   border-radius: 16px;

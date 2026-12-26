@@ -46,6 +46,10 @@
   opacity: 0.7;
 }
 
+[data-theme='light'] .search-input__btn img {
+  filter: brightness(0);
+}
+
 @media (min-width: 768px) {
   .search-input__field {
     padding: 16px 56px 16px 24px;

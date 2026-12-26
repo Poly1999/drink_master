@@ -34,6 +34,10 @@
   transform: rotate(180deg);
 }
 
+[data-theme='light'] .dropdown__icon {
+  filter: brightness(0);
+}
+
 .dropdown__list {
   position: absolute;
   top: calc(100% + 4px);

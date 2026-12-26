@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import './AddDrinkForm.css';
 import Dropdown from '@/components/Dropdown/Dropdown';
 import ImageDrinkForm from '@/components/ImageDrinkForm/ImageDrinkForm';
+import IngredientDrinkForm, {
+  IngredientDrinkFormProps,
+} from '@/components/IngredientDrinkForm/IngredientDrinkForm';
 
 function AddDrinkForm() {
   const [title, setTitle] = useState('');
@@ -14,6 +17,11 @@ function AddDrinkForm() {
   const [glass, setGlass] = useState('');
   const [isAlcoholic, setIsAlcoholic] = useState(true);
   const [image, setImage] = useState<File | null>(null);
+  const [ingredients, setIngredients] = useState<IngredientDrinkFormProps[]>([
+    { ingredient: '', count: '', uniqueCount: 1 },
+    { ingredient: '', count: '', uniqueCount: 2 },
+    { ingredient: '', count: '', uniqueCount: 3 },
+  ]);
 
   useEffect(() => {
     const getCategories = async () => {
@@ -103,6 +111,10 @@ function AddDrinkForm() {
             </div>
           </div>
         </div>
+        <IngredientDrinkForm
+          ingredientList={ingredients}
+          onChange={setIngredients}
+        />
       </form>
     </div>
   );

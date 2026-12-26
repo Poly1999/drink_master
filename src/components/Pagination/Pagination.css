@@ -34,6 +34,10 @@
   cursor: default;
 }
 
+[data-theme='light'] .pagination__arrow img {
+  filter: brightness(0);
+}
+
 .pagination__btn {
   display: flex;
   align-items: center;
