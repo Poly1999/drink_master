@@ -8,7 +8,21 @@
 .add-drink-form__form {
   display: flex;
   flex-direction: column;
+  gap: 48px;
+}
+
+.add-drink-form__top {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.add-drink-form__fields {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   gap: 24px;
+  min-width: 0;
 }
 
 .add-drink-form__input {
@@ -77,10 +91,63 @@
   min-width: 200px;
 }
 
+.add-drink-form__radios {
+  display: flex;
+  gap: 24px;
+  padding-top: 8px;
+}
+
+.add-drink-form__radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.add-drink-form__radio-input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.add-drink-form__radio-input:hover {
+  border-color: var(--color-border-hover);
+}
+
+.add-drink-form__radio-input:checked {
+  border-color: var(--color-text);
+  background: radial-gradient(circle, var(--color-text) 0 4px, transparent 5px);
+}
+
+.add-drink-form__radio-text {
+  opacity: 0.5;
+  transition: var(--transition);
+}
+
+.add-drink-form__radio:has(.add-drink-form__radio-input:checked)
+  .add-drink-form__radio-text {
+  opacity: 1;
+}
+
 @media (min-width: 768px) {
   .add-drink-form__title {
     margin-bottom: 48px;
     font-size: 56px;
+  }
+
+  .add-drink-form__top {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .add-drink-form__top .image-drink-form {
+    flex-shrink: 0;
+    width: 300px;
   }
 
   .add-drink-form__input {

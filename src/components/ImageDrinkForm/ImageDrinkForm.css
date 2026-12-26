@@ -1,0 +1,42 @@
+.image-drink-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.image-drink-form:hover {
+  border-color: var(--color-border-hover);
+}
+
+.image-drink-form__input {
+  display: none;
+}
+
+.image-drink-form__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-drink-form__icon {
+  opacity: 0.5;
+}
+
+.image-drink-form__text {
+  opacity: 0.5;
+}
+
+.image-drink-form__preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
