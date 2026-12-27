@@ -8,6 +8,8 @@ import IngredientDrinkForm, {
   IngredientDrinkFormProps,
 } from '@/components/IngredientDrinkForm/IngredientDrinkForm';
 import { useRouter } from 'next/navigation';
+import SocialLinks from '@/components/SocialLinks/SocialLinks';
+import PopularDrinks from '@/components/PopularDrinks/PopularDrinks';
 
 function AddDrinkForm() {
   const [title, setTitle] = useState('');
@@ -158,6 +160,11 @@ function AddDrinkForm() {
                 </span>
               </label>
             </div>
+          </div>
+          <div className='add-drink-form__aside'>
+            <h2 className='add-drink-form__aside-title'>Follow Us</h2>
+            <SocialLinks />
+            <PopularDrinks />
           </div>
         </div>
         <IngredientDrinkForm
