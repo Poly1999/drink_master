@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { SubmitEvent, useEffect, useState } from 'react';
 import './AddDrinkForm.css';
 import Dropdown from '@/components/Dropdown/Dropdown';
 import ImageDrinkForm from '@/components/ImageDrinkForm/ImageDrinkForm';
 import IngredientDrinkForm, {
   IngredientDrinkFormProps,
 } from '@/components/IngredientDrinkForm/IngredientDrinkForm';
+import { useRouter } from 'next/navigation';
 
 function AddDrinkForm() {
   const [title, setTitle] = useState('');
@@ -22,6 +23,10 @@ function AddDrinkForm() {
     { ingredient: '', count: '', uniqueCount: 2 },
     { ingredient: '', count: '', uniqueCount: 3 },
   ]);
+  const [recipe, setRecipe] = useState<string>('');
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     const getCategories = async () => {
@@ -46,14 +51,58 @@ function AddDrinkForm() {
   const handleCategory = (value: string) => {
     setCategory(value);
   };
+
   const handleGlasses = (value: string) => {
     setGlass(value);
+  };
+
+  const handleSubmit = async (e: SubmitEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    const filledIngredients = ingredients.filter(item => item.ingredient);
+
+    if (!title.trim() || !recipe.trim() || filledIngredients.length === 0) {
+      setError('Fill in the title, the recipe and at least one ingredient');
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append('title', title);
+      formData.append('about', about);
+      formData.append('category', category);
+      formData.append('glass', glass);
+      formData.append('isAlcoholic', String(isAlcoholic));
+      formData.append('ingredients', JSON.stringify(filledIngredients));
+      formData.append('recipe', recipe);
+      if (image) {
+        formData.append('image', image);
+      }
+
+      const response = await fetch('/api/drinks', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message);
+        return;
+      }
+      router.push('/my');
+    } catch {
+      setError('Something went wrong. Try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
     <div className='add-drink-form'>
       <h1 className='add-drink-form__title'>Add drink</h1>
-      <form className='add-drink-form__form'>
+      <form className='add-drink-form__form' onSubmit={handleSubmit}>
         <div className='add-drink-form__top'>
           <ImageDrinkForm image={image} onChange={setImage} />
           <div className='add-drink-form__fields'>
@@ -115,6 +164,23 @@ function AddDrinkForm() {
           ingredientList={ingredients}
           onChange={setIngredients}
         />
+        <div className='add-drink-form__recipe'>
+          <h2 className='add-drink-form__recipe-title'>Recipe Preparation</h2>
+          <textarea
+            className='add-drink-form__textarea'
+            placeholder='Enter the recipe'
+            value={recipe}
+            onChange={e => setRecipe(e.target.value)}
+          />
+          {error && <p className='add-drink-form__error'>{error}</p>}
+          <button
+            type='submit'
+            className='add-drink-form__submit'
+            disabled={isLoading}
+          >
+            {isLoading ? 'Adding...' : 'Add'}
+          </button>
+        </div>
       </form>
     </div>
   );
