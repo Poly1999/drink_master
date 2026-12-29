@@ -1,6 +1,16 @@
+import jwt from 'jsonwebtoken';
 import { pool } from '@/lib/db';
 import { DrinksResponse } from '@/types/drink';
+import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
+import { createDrink, IngredientItem } from '@/lib/add-drink/create-drink';
+import { uploadDrinkImage } from '@/lib/add-drink/image';
+import { getCategoryId } from '@/lib/add-drink/category';
+import { getGlassId } from '@/lib/add-drink/glass';
+
+interface TokenPayload {
+  id: number;
+}
 
 export const GET = async (request: NextRequest) => {
   try {
@@ -60,6 +70,89 @@ export const GET = async (request: NextRequest) => {
     console.error(error);
     return NextResponse.json(
       { message: 'Failed to load drinks.' },
+      { status: 500 },
+    );
+  }
+};
+
+export const POST = async (request: NextRequest) => {
+  const cookieStore = await cookies();
+  const token = cookieStore.get('token')?.value;
+
+  if (!token) {
+    return NextResponse.json({ message: 'Unauthorized.' }, { status: 401 });
+  }
+
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET!) as TokenPayload;
+    const userId = payload.id;
+
+    const formData = await request.formData();
+
+    const title = formData.get('title') as string;
+    const about = formData.get('about') as string;
+    const category = formData.get('category') as string;
+    const glass = formData.get('glass') as string;
+    const isAlcoholic = formData.get('isAlcoholic') as string;
+    const ingredients = formData.get('ingredients') as string;
+    const recipe = formData.get('recipe') as string;
+    const image = formData.get('image');
+
+    const ingredientList = JSON.parse(ingredients) as IngredientItem[];
+
+    if (!title || !recipe || ingredientList.length === 0) {
+      return NextResponse.json(
+        {
+          message: 'Fill in the title, the recipe and at least one ingredient.',
+        },
+        { status: 400 },
+      );
+    }
+
+    const imageUrl = await uploadDrinkImage(image);
+
+    const categoryId = await getCategoryId(category);
+
+    if (categoryId === null) {
+      return NextResponse.json(
+        { message: 'Category not found.' },
+        { status: 400 },
+      );
+    }
+
+    const glassId = await getGlassId(glass);
+
+    if (glassId === null) {
+      return NextResponse.json(
+        { message: 'Glass not found.' },
+        { status: 400 },
+      );
+    }
+
+    const drinkId = await createDrink({
+      title,
+      about,
+      recipe,
+      isAlcoholic,
+      imageUrl,
+      categoryId,
+      glassId,
+      userId,
+      ingredientList,
+    });
+
+    if (drinkId === null) {
+      return NextResponse.json(
+        { message: 'Ingredient not found.' },
+        { status: 400 },
+      );
+    }
+
+    return NextResponse.json({ id: drinkId }, { status: 201 });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json(
+      { message: 'Failed to create drink.' },
       { status: 500 },
     );
   }
